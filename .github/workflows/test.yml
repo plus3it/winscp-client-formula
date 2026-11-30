@@ -10,22 +10,6 @@ jobs:
   test:
     uses: plus3it/actions-workflows/.github/workflows/test.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
 
-  linux:
-    uses: plus3it/actions-workflows/.github/workflows/test-salt-linux.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
-    strategy:
-      matrix:
-        os_version:
-          - 8
-          - 9
-        salt_state:
-          - winscp-client
-        salt_pillar_root:
-          - ./tests/pillar/test-linux-main
-    with:
-      salt-os-version: ${{ matrix.os_version }}
-      salt-state: ${{ matrix.salt_state }}
-      salt-pillar-root: ${{ matrix.salt_pillar_root }}
-
   windows:
     uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
     strategy:

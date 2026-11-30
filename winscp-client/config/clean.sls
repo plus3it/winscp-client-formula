@@ -3,8 +3,8 @@
 
 {#- Get the `tplroot` from `tpldir` #}
 {%- set tplroot = tpldir.split('/')[0] %}
-include:
 {%- if grains.os_family == "Windows" %}
+include:
   - {{ tplroot }}.config.win_clean
 {%- endif %}
 

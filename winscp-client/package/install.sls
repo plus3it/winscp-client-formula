@@ -5,8 +5,8 @@
 {%- set tplroot = tpldir.split('/')[0] %}
 {%- from tplroot ~ "/map.jinja" import mapdata as winscp_client with context %}
 
-include:
 {%- if grains.os_family == "Windows" %}
+include:
   - {{ tplroot }}.package.win_install
 {%- endif %}
 
