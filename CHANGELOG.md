@@ -11,7 +11,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/) and this p
 **Summary**:
 
 *   Add plumbing to actually install, configure and/or remove application on Windows Server targets.
-*   Update CI content to provied standard validation of formula-contents
+*   Update CI content to provide standard validation of formula-contents
 
 
 ### 0.0.0
