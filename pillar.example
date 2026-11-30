@@ -48,12 +48,35 @@ winscp-client:
     # Windows default: 'exe'
     archive_type: 'exe'
 
-    # Explicit URL to download the WinSCP installer or portable archive.
-    # If omitted, defaults to the official WinSCP release URL based on version.
-    download_uri: 'https://winscp.net/download/WinSCP-6.3.5-Setup.exe'
+    # Explicit URL or directory to download the WinSCP installer.
+    # Supports:
+    #   - Direct binary URL (e.g., https://artifactory.internal.corp/winscp/WinSCP-6.7.1-Setup.exe)
+    #   - CSP object store URI (e.g., s3://my-bucket/winscp/WinSCP-6.7.1-Setup.exe)
+    #   - Salt fileserver URI (e.g., salt://winscp-client/files/WinSCP-6.7.1-Setup.exe)
+    #   - Base directory URL (e.g., https://downloads.sourceforge.net/project/winscp/WinSCP/)
+    # If omitted, defaults to the official SourceForge release mirror based on version.
+    download_uri: 'https://downloads.sourceforge.net/project/winscp/WinSCP/'
 
-    # Optional cryptographic hash string (e.g., sha256=...) to verify download.
+    # Optional cryptographic hash string or signature file URI to verify download.
+    # Supports:
+    #   - Inline hash: '<algo>=<hash>' (e.g., 'sha256=49e17ce8b1df...')
+    #   - Remote signature file URI (e.g., 'https://.../WinSCP-6.7.1-Setup.exe.sha256'
+    #     or 's3://.../SHA256SUMS')
     # If empty, integrity validation is skipped.
+    #
+    # Generating compatible inline hash strings:
+    #   Linux (bash):
+    #     echo "sha256=$( sha256sum WinSCP-6.7.1-Setup.exe | awk '{ print $1 }' )"
+    #   Windows (PowerShell):
+    #     "sha256=$( ( Get-FileHash .\WinSCP-6.7.1-Setup.exe -Algorithm SHA256 ).Hash.ToLower() )"
+    #
+    # Generating compatible signature files for remote URI use:
+    #   Linux (bash):
+    #     sha256sum WinSCP-6.7.1-Setup.exe > WinSCP-6.7.1-Setup.exe.sha256
+    #   Windows (PowerShell):
+    #     $f = Get-Item .\WinSCP-6.7.1-Setup.exe
+    #     "$( ( Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower() )  $( $f.Name )" | \
+    #     Out-File -Encoding ascii "$( $f.Name ).sha256"
     download_sig: ''
 
     # Package identifier tracking key
@@ -61,6 +84,6 @@ winscp-client:
     name: 'winscp-client'
 
     # Target application version string.
-    # Windows default: '6.3.5'
-    version: '6.3.5'
+    # Windows default: '6.7.1'
+    version: '6.7.1'
 ...
