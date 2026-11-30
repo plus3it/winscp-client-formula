@@ -16,7 +16,7 @@ values:
   pkg:
     archive_type: 'exe'
     download_sig: ''
-    download_uri: 'https://sourceforge.net/projects/winscp/files/WinSCP/'
+    download_uri: 'https://downloads.sourceforge.net/project/winscp/WinSCP/'
     name: winscp-client
     version: '6.7.1'
 ...
