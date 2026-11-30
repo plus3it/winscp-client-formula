@@ -1,0 +1,89 @@
+# -*- coding: utf-8 -*-
+# vim: ft=yaml
+# ==============================================================================
+# WinSCP Client Formula Pillar Configuration Example
+# ==============================================================================
+---
+winscp-client:
+  # ============================================================================
+  # SYSTEM-WIDE CONFIGURATION DIRECTIVES (config)
+  # ============================================================================
+  config:
+    # Controls creation of a public desktop launcher shortcut on Windows.
+    # Windows default: true
+    desktop_shortcut: true
+
+    # Controls creation of a Start Menu launcher shortcut on Windows.
+    # Windows default: true
+    start_menu_shortcut: true
+
+    # The installation directory root where WinSCP is provisioned.
+    # Windows default: 'C:\Program Files (x86)\WinSCP'
+    install_root: 'C:\Program Files (x86)\WinSCP'
+
+    # Group ownership for managed configuration files.
+    # Windows default: 'Administrators'
+    rootgroup: 'Administrators'
+
+    # Controls deployment of the default WinSCP.ini template file.
+    # Windows default: true
+    ini_template: true
+
+    # Configuration directives merged into WinSCP.ini using ini.options_present.
+    # Sections map to nested key-value pairs matching WinSCP INI configuration.
+    ini_settings:
+      'Configuration\Interface':
+        UpdatesPeriod: 0
+      'Configuration\Security':
+        MasterPassword: 0
+      'Sessions\Default%20Settings':
+        FSProtocol: 2
+
+  # ============================================================================
+  # PACKAGING & DOWNLOAD DIRECTIVES (pkg)
+  # ============================================================================
+  pkg:
+    # Target archive type used to evaluate installation splits.
+    # Supported values: 'exe' (Inno Setup installer) or 'zip' (portable archive).
+    # Windows default: 'exe'
+    archive_type: 'exe'
+
+    # Explicit URL or directory to download the WinSCP installer.
+    # Supports:
+    #   - Direct binary URL (e.g., https://artifactory.internal.corp/winscp/WinSCP-6.7.1-Setup.exe)
+    #   - CSP object store URI (e.g., s3://my-bucket/winscp/WinSCP-6.7.1-Setup.exe)
+    #   - Salt fileserver URI (e.g., salt://winscp-client/files/WinSCP-6.7.1-Setup.exe)
+    #   - Base directory URL (e.g., https://downloads.sourceforge.net/project/winscp/WinSCP/)
+    # If omitted, defaults to the official SourceForge release mirror based on version.
+    download_uri: 'https://downloads.sourceforge.net/project/winscp/WinSCP/'
+
+    # Optional cryptographic hash string or signature file URI to verify download.
+    # Supports:
+    #   - Inline hash: '<algo>=<hash>' (e.g., 'sha256=49e17ce8b1df...')
+    #   - Remote signature file URI (e.g., 'https://.../WinSCP-6.7.1-Setup.exe.sha256'
+    #     or 's3://.../SHA256SUMS')
+    # If empty, integrity validation is skipped.
+    #
+    # Generating compatible inline hash strings:
+    #   Linux (bash):
+    #     echo "sha256=$( sha256sum WinSCP-6.7.1-Setup.exe | awk '{ print $1 }' )"
+    #   Windows (PowerShell):
+    #     "sha256=$( ( Get-FileHash .\WinSCP-6.7.1-Setup.exe -Algorithm SHA256 ).Hash.ToLower() )"
+    #
+    # Generating compatible signature files for remote URI use:
+    #   Linux (bash):
+    #     sha256sum WinSCP-6.7.1-Setup.exe > WinSCP-6.7.1-Setup.exe.sha256
+    #   Windows (PowerShell):
+    #     $f = Get-Item .\WinSCP-6.7.1-Setup.exe
+    #     "$( ( Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower() )  $( $f.Name )" | \
+    #     Out-File -Encoding ascii "$( $f.Name ).sha256"
+    download_sig: ''
+
+    # Package identifier tracking key
+    # Default: 'winscp-client'
+    name: 'winscp-client'
+
+    # Target application version string.
+    # Windows default: '6.7.1'
+    version: '6.7.1'
+...

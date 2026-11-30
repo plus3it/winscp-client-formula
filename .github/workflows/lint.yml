@@ -8,4 +8,4 @@ concurrency:
 
 jobs:
   lint:
-    uses: plus3it/actions-workflows/.github/workflows/lint.yml@a6e41877e630b2e3f15b265c2567cfb1076b1346
+    uses: plus3it/actions-workflows/.github/workflows/lint.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
