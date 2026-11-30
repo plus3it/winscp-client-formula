@@ -31,7 +31,7 @@ Manage WinSCP INI Configuration File:
   file.managed:
     - context:
         winscp_client: {{ winscp_client | json }}
-    - group: {{ rootgroup }}
+    - win_owner: {{ rootgroup }}
     - makedirs: true
     - name: {{ ini_path | json }}
     - require:
