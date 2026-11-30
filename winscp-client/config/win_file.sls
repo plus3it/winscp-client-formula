@@ -36,9 +36,9 @@ Manage WinSCP INI Configuration File:
     - name: {{ ini_path | json }}
     - require:
       - sls: {{ sls_package_install }}
-    - source: {{ files_switch(['WinSCP.ini.tmpl', 'WinSCP.ini'],
+    - source: {{  files_switch(['WinSCP.ini.tmpl', 'WinSCP.ini'],
                               lookup='Manage WinSCP INI Configuration File'
-                 )
+                  )
               }}
     - template: jinja
 {%- endif %}
