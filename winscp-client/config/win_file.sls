@@ -59,6 +59,7 @@ Configure WinSCP INI Options:
 {%- if desktop_shortcut %}
 Create WinSCP Desktop Shortcut:
   shortcut.present:
+    - force: true
     - icon_index: 0
     - icon_location: {{ binary_path | json }}
     - name: {{ desktop_lnk | json }}
@@ -66,11 +67,13 @@ Create WinSCP Desktop Shortcut:
       - sls: {{ sls_package_install }}
     - target: {{ binary_path | json }}
     - working_dir: {{ install_prefix | json }}
+    - unless: powershell -NoProfile -ExecutionPolicy Bypass -Command "if (Test-Path {{ desktop_lnk | json }}) { exit 0 } else { exit 1 }"
 {%- endif %}
 
 {%- if start_menu_shortcut %}
 Create WinSCP Start Menu Shortcut:
   shortcut.present:
+    - force: true
     - icon_index: 0
     - icon_location: {{ binary_path | json }}
     - name: {{ start_lnk | json }}
@@ -78,4 +81,5 @@ Create WinSCP Start Menu Shortcut:
       - sls: {{ sls_package_install }}
     - target: {{ binary_path | json }}
     - working_dir: {{ install_prefix | json }}
+    - unless: powershell -NoProfile -ExecutionPolicy Bypass -Command "if (Test-Path {{ start_lnk | json }}) { exit 0 } else { exit 1 }"
 {%- endif %}
