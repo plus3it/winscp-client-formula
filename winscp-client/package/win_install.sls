@@ -21,12 +21,26 @@
       install_prefix, 'WinSCP.exe'
     ] | join('\\') %}
 
-{#- Determine the download URI: use explicit download_uri if valid URL, else construct from version #}
+{#- Determine the download URI: supports direct file URLs, base directories, or SourceForge upstream #}
 {%- set raw_uri = pkg_map.get('download_uri', '') %}
+{%- set installer_file = 'WinSCP-' ~ winscp_version ~ '-Setup.exe' %}
+
 {%- if raw_uri and (raw_uri.endswith('.exe') or raw_uri.endswith('/download')) %}
+  {#- Direct file URL (e.g. self-hosted https://, s3://, or salt://) #}
   {%- set download_uri = raw_uri %}
+{%- elif raw_uri and 'sourceforge.net' in raw_uri %}
+  {#- SourceForge upstream directory #}
+  {%- if 'downloads.sourceforge.net' in raw_uri %}
+    {%- set download_uri = raw_uri.rstrip('/') ~ '/' ~ winscp_version ~ '/' ~ installer_file %}
+  {%- else %}
+    {%- set download_uri = raw_uri.rstrip('/') ~ '/' ~ winscp_version ~ '/' ~ installer_file ~ '/download' %}
+  {%- endif %}
+{%- elif raw_uri and winscp_version %}
+  {#- Custom self-hosted base directory (e.g. s3://my-bucket/winscp/ or https://artifactory/winscp/) #}
+  {%- set download_uri = raw_uri.rstrip('/') ~ '/' ~ installer_file %}
 {%- elif winscp_version %}
-  {%- set download_uri = 'https://winscp.net/download/WinSCP-' ~ winscp_version ~ '-Setup.exe/download' %}
+  {#- Default public upstream fallback #}
+  {%- set download_uri = 'https://downloads.sourceforge.net/project/winscp/WinSCP/' ~ winscp_version ~ '/' ~ installer_file %}
 {%- else %}
   {%- set download_uri = '' %}
 {%- endif %}
