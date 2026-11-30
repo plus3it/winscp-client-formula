@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/) and this project adheres to [Semantic Versioning](http://semver.org/).
 
+### 0.1.0
+
+**Released**: 2026.11.30
+
+**Summary**:
+
+*   Add plumbing to actually install, configure and/or remove application on Windows Server targets.
+*   Update CI content to provied standard validation of formula-contents
+
+
 ### 0.0.0
 
 **Released**: 2026.11.04
