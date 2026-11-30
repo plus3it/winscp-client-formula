@@ -1,0 +1,2 @@
+winscp-client:
+  lookup: {}
