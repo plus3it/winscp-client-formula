@@ -8,10 +8,10 @@ concurrency:
 
 jobs:
   test:
-    uses: plus3it/actions-workflows/.github/workflows/test.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
+    uses: plus3it/actions-workflows/.github/workflows/test.yml@87d45ac14c4f6e6cd9767c7f63d92dda7d4bce91
 
   windows:
-    uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
+    uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@87d45ac14c4f6e6cd9767c7f63d92dda7d4bce91
     strategy:
       matrix:
         os_version:
@@ -32,7 +32,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run PSScriptAnalyzer
         shell: pwsh
