@@ -1,4 +1,4 @@
-name: Run test jobs
+name: Run salt tests
 on:
   pull_request:
 
@@ -7,9 +7,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    uses: plus3it/actions-workflows/.github/workflows/test.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
-
   windows:
     uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@9a1773a026ebb125ade2ad0c95645ff23aca562f
     strategy:
