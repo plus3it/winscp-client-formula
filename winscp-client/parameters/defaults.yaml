@@ -12,9 +12,7 @@ values:
     rootgroup: ''
     start_menu_shortcut: false
   pkg:
-    archive_type: ''
     download_sig: ''
     download_uri: ''
-    name: winscp-client
     version: ''
 ...

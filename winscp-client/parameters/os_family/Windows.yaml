@@ -14,9 +14,7 @@ values:
     rootgroup: Administrators
     start_menu_shortcut: true
   pkg:
-    archive_type: 'exe'
     download_sig: ''
     download_uri: 'https://downloads.sourceforge.net/project/winscp/WinSCP/'
-    name: winscp-client
     version: '6.7.1'
 ...
