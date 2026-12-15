@@ -6,7 +6,7 @@ It is primarily expected that this formula will be run via [P3](https://www.plus
 
 This formula is able to install the WinSCP file-transfer utility on Windows[^1] desktop and server operating environments:
 
-[^1]: This functionality has been maually-verified on Windows Server 2022, and 2019 and 2025 via the project's continuous-integration features.
+[^1]: This functionality has been manually verified on Windows Server 2022, and 2019 and 2025 via the project's continuous-integration features.
 
 
 ## Configuration
