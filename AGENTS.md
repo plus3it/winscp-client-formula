@@ -8,64 +8,39 @@ Before starting any task in this repository:
 These rules always apply, even without the shared instructions:
 
 - Don't push, open pull requests, publish releases, or apply infrastructure changes unless the user asks. List those steps for a person in your final report.
-- Do not alter the user's git config and, especially do not alter the user's `user.email` or `user.name` values
 - Don't edit files under `.agents/plus3it/`; they are generated and overwritten by the sync.
 
 @.agents/plus3it/AGENTS.md
 
 ## Repository-specific
 
-<!--
-  INSTRUCTIONS FOR REPOSITORY MAINTAINERS:
-  Fill in the sections below for your specific repository. Remove this comment and any
-  placeholder sections that don't apply. Don't add tool-specific instruction files such as
-  CLAUDE.md; agent tools read AGENTS.md directly.
-  
-  If this repository fits one of the profiles (terraform-module, salt-formula, tardigrade-deployment),
-  set AGENTS_PROFILE := <profile> in the Makefile before the include line.
--->
-
-
 ### Purpose
 
-<!-- Describe what this repository does. For Terraform modules, describe the AWS resources it manages.
-For Salt formulas, describe the security controls or configurations it applies. For deployment repos,
-describe which accounts and environments it manages. Keep this to 1-2 paragraphs. -->
-This repository implements a Saltstack formula for managing the installation, configuration &mdash; or complete reversal of same &mdash; of the WinSCP graphical file-transfer utility.
+This formula installs, configures, and removes the WinSCP file-transfer client on Windows. The main states are:
 
-### Layout
+- `winscp-client`: Downloads, installs and then configures the WinSCP software
+- `winscp-client.package`: Downloads and installs the WinSCP software
+- `winscp-client.config`: Configures the WinSCP software by
+    - Writing a system-wide `WinSCP.ini`
+    - Creating launcher-shortcuts in the Start menu and on the desktop
+- matching `.clean` states:
+    - `winscp-client.clean`
+    - `winscp-client.package.clean` (also runs `winscp-client.config.clean`)
+    - `winscp-client.config.clean`
 
-<!-- Describe the directory structure and key files. For Terraform modules, mention modules/, tests/,
-and any special directories. For Salt formulas, mention pillar structure. For deployment repos, describe
-the stacks/roots/modules organization. -->
-Project layout:
+These states render only `test.nop` states and do nothing when run on other OS families.
 
-<PROJECT_ROOT>/
-├── AGENTS.md: This file
-├── CHANGELOG.md: Summarization of changes across update-increments
-├── Dockerfile: Generic-used Dockerfile definition that enables use of the standard, P3-managed `tardigrade-ci` testing-enablement container
-├── LICENSE: Description of how this project may be used:
-├── Makefile: Bootstraps the Tardigrade CI in standard use on P3-managed projects
-├── README.md: Overview of what this project does.
-├── tests: Directory-tree containing content for exercising the formula-contents hosted under the `winscp-client` directory-tree
-│   ├── pillar: Testing-supporting SaltStack "Pillar" content
-│   └── requirements*.txt: files used by testing-harness to know which supplemental Python packages to import
-└── winscp-client: Directory-tree containing automation templated from the public "SaltStack formulas template" project found at https://github.com/saltstack-formulas/template-formula. This directory-tree contains the primary functionality of this project
-    ├── _mapdata: Contains dumped/cached mapdata YAML exports used to test and validate parameter resolution across platforms
-    ├── config: Saltstack states handling configuration of WinSCP file-transfer utility
-    ├── files: Contains static configuration files and Jinja templates managed by Salt states
-    ├── package: Saltstack states handling installation/removal of WinSCP file-transfer utility
-    └── parameters: Directory-tree containing files describing general and platform-specific parameter-value defaults that can also be overridden via SaltStack's "Pillar" capability
+Settings come from `mapdata`. Settings-usage follows the `map.jinja` layering construct used by formulae that follow upstream standards. Default values are extracted from the `parameters` directory tree. Default values may be overridden using Pillar-data. Pillar-data is extracted using `winscp-client:lookup` or `winscp-client` lookups. Notable settings-keys are `pkg:version`, `pkg:download_uri`, `pkg:download_sig`, `config:install_root`, `config:ini_template`, `config:ini_settings`, `config:desktop_shortcut`, and `config:start_menu_shortcut`. The Windows defaults are in `winscp-client/parameters/os_family/Windows.yaml`. CI tests the `winscp-client` state on `windows-2019`, `windows-2022`, and `windows-2025`.
 
-### CI/CD
+### Formula-specific files
 
-- PRs trigger lint and test workflows
-- Uses GitHub Actions with reusable workflows from plus3it/actions-workflows
+- `README_backrevs.md`: Describes how to install an older WinSCP version as well as how to self-host the installer.
+- `winscp-client/package/win_install.sls`, `winscp-client/package/win_clean.sls`, `winscp-client/config/win_file.sls`, `winscp-client/config/win_clean.sls`: the states executed on Windows-based platforms. The `install`, `clean`, and `file` states include them only when `grains.os_family` is `Windows`.
+- `winscp-client/files/default/WinSCP.ini.tmpl`: the `WinSCP.ini` template that `config/win_file.sls` deploys through `files_switch`.
+- `winscp-client/_mapdata/`: the `winscp-client._mapdata` state writes the loaded map data to a `salt_mapdata_dump.yaml` file. `init.sls` does not include it.
+- `tests/pillar/test-winscp-client/`: the test pillar that `test.yml` uses.
 
-### Testing
+### Deviations from the salt-formula profile
 
-<!-- Describe how to run tests locally and what they test. For Terraform modules:
-- "Run `make mockstack/up`, `make mockstack/pytest`, then `make mockstack/clean`, the same way CI does"
-- "Tests are in tests/ and use pytest-terraform"
-- "Tests use moto by default; setting `USE_LOCALSTACK` routes them through LocalStack. `ONLY_MOTO` is obsolete and has no effect"
-For other repos, describe the test strategy. -->
+- The formula supports only Windows-based platforms: the `parameters/` directory-tree holds only the `defaults.yaml` and `os_family/Windows.yaml` files.
+- `test.yml` has only the `windows` job; there are no Linux jobs.

@@ -1,6 +1,6 @@
 # How to Find and Install Back-Rev Versions
 
-By default, this formula installs the default version configured in `parameters/os_family/Windows.yaml` (or the latest release on the official SourceForge repository). If an environment requires a specific or "back-rev" version of WinSCP, this guide describes how to identify, configure, and install older releases.
+By default, this formula installs the version set in `winscp-client/parameters/os_family/Windows.yaml`. If an environment requires a specific or "back-rev" version of WinSCP, this guide describes how to identify, configure, and install older releases.
 
 ---
 
@@ -32,7 +32,7 @@ salt-call --local state.apply winscp-client pillar='{"winscp-client": {"pkg": {"
 
 ## 3. Self-Hosting Back-Rev Versions
 
-In enterprise or restricted-egress environments, you may prefer to host a vetted installer binary internally on some kind of network-reachable file repository. These can take the form of an HTTP server, an S3 bucket, or a Salt fileserver (NFS/CIFS shares can also be used but setup of such are well outside the scope of this project.
+In enterprise or restricted-egress environments, you may prefer to host a vetted installer binary internally on some kind of network-reachable file repository. These can take the form of an HTTP server, an S3 bucket, or a Salt fileserver (NFS/CIFS shares can also be used but setup of such are well outside the scope of this project).
 
 ### Fetching and Verifying the Binary
 

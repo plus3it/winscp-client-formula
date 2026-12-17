@@ -43,11 +43,6 @@ winscp-client:
   # PACKAGING & DOWNLOAD DIRECTIVES (pkg)
   # ============================================================================
   pkg:
-    # Target archive type used to evaluate installation splits.
-    # Supported values: 'exe' (Inno Setup installer) or 'zip' (portable archive).
-    # Windows default: 'exe'
-    archive_type: 'exe'
-
     # Explicit URL or directory to download the WinSCP installer.
     # Supports:
     #   - Direct binary URL (e.g., https://artifactory.internal.corp/winscp/WinSCP-6.7.1-Setup.exe)
@@ -78,10 +73,6 @@ winscp-client:
     #     "$( ( Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower() )  $( $f.Name )" | \
     #     Out-File -Encoding ascii "$( $f.Name ).sha256"
     download_sig: ''
-
-    # Package identifier tracking key
-    # Default: 'winscp-client'
-    name: 'winscp-client'
 
     # Target application version string.
     # Windows default: '6.7.1'
