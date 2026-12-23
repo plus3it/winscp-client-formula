@@ -8,7 +8,7 @@ concurrency:
 
 jobs:
   windows:
-    uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@c8b4aed5110f9dfb1db733d145b17defde836bef
+    uses: plus3it/actions-workflows/.github/workflows/test-salt-windows.yml@382f8d9a3e74b05c57bc13005e4be01e8aa202e7
     strategy:
       matrix:
         os_version:
